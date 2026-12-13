@@ -1,8 +1,8 @@
-[hoch] Einkaufen gehen
-[hoch] SE-Übung vorbereiten
-[niedrig] Wohnung putzen
-[mittel] Bewerbung abschicken
-[niedrig] Sport machen
-[mittel] Halbfertige Aufgabe
+[hoch] Einkaufen gehen (bis 23.12)
+[hoch] SE-Übung vorbereiten (bis 20.12)
+[niedrig] Wohnung putzen (bis 14.12)
+[mittel] Bewerbung abschicken (bis 27.12)
+[niedrig] Sport machen (bis 31.12)
+[mittel] Halbfertige Aufgabe (bis 22.12)
 [niedrig] Über GitHub hinzugefügt
 [mittel] Lokal hinzugefügt
