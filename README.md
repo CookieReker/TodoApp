@@ -40,3 +40,28 @@ Man erkennt in der Historie sofort, was und warum etwas geändert wurde, ohne de
 
 **Welche Änderungen gehen beim Wiederherstellen einer Datei verloren?**
 Bei `git restore <datei>` gehen alle Änderungen an dieser Datei verloren, die noch nicht committet (und nicht gestaged) wurden. Diese lassen sich nicht wiederherstellen, weil Git sie nie gespeichert hat. Bereits committete Stände und Änderungen an anderen Dateien bleiben unverändert.
+
+### Szenario 4: Ein neues Feature entwickeln (Branching)
+
+**Warum verwendet man Branches?**
+Ein Branch ist eine eigene Entwicklungslinie. Man kann darauf an einem Feature oder Bugfix arbeiten, ohne den stabilen Stand auf `main` zu verändern.
+
+**Was passiert mit den Dateien beim Wechsel zwischen Branches?**
+Git ersetzt die Dateien im Working Directory durch den Stand des letzten Commits auf dem Ziel-Branch. Auf `main` waren die Prioritäten daher nicht sichtbar, auf `feature-priorities` schon. Nicht committete Änderungen werden mitgenommen; würden sie mit dem Ziel-Branch kollidieren, verweigert Git den Wechsel.
+
+**Welche Vorteile bietet die Entwicklung neuer Funktionen in eigenen Branches?**
+- `main` bleibt stabil und funktionsfähig.
+- Mehrere Features können parallel und unabhängig entwickelt werden.
+- Unfertige oder misslungene Arbeit kann einfach verworfen werden.
+- Änderungen können vor der Übernahme geprüft werden (Code Review, Tests).
+
+### Szenario 5: Das neue Feature integrieren (Merge)
+
+**Was passiert bei einem Merge?**
+Die Änderungen eines Branches werden in den aktuellen Branch übernommen. Haben sich beide Branches seit der Abzweigung weiterentwickelt, erstellt Git einen Merge-Commit mit zwei Vorgängern.
+
+**Was versteht man unter einem Fast-Forward-Merge?**
+Hat der Ziel-Branch (`main`) seit der Abzweigung keine eigenen neuen Commits, muss nichts zusammengeführt werden. Git verschiebt den Zeiger von `main` einfach auf den letzten Commit des Feature-Branches. Es entsteht kein Merge-Commit und die Historie bleibt linear. So war es beim Merge von `feature-priorities`.
+
+**Warum kann ein Branch nach einem erfolgreichen Merge gelöscht werden?**
+Ein Branch ist nur ein Zeiger auf einen Commit. Nach dem Merge sind alle seine Commits Teil von `main` und bleiben erhalten; gelöscht wird nur der Name. `git branch -d` verhindert außerdem das Löschen von Branches, die noch nicht gemergt wurden.
