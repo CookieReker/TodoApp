@@ -1,5 +1,5 @@
-Einkaufen gehen
-SE-Übung vorbereiten
-Wohnung putzen
-Bewerbung abschicken
-Sport machen
+[hoch] Einkaufen gehen
+[hoch] SE-Übung vorbereiten
+[niedrig] Wohnung putzen
+[mittel] Bewerbung abschicken
+[niedrig] Sport machen
