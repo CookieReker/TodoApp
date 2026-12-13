@@ -111,3 +111,17 @@ Wenn man die aktuelle Arbeit kurz unterbrechen muss, sie aber noch nicht committ
 **Was ist der Unterschied zwischen `git stash apply` und `git stash pop`?**
 - `git stash apply` stellt die gesicherten Änderungen wieder her, behält den Eintrag aber in der Stash-Liste (z. B. um ihn noch auf einem anderen Branch anzuwenden).
 - `git stash pop` stellt die Änderungen wieder her und entfernt den Eintrag anschließend aus der Liste. Tritt dabei ein Konflikt auf, bleibt der Eintrag erhalten.
+
+### Szenario 9: Mit einem Remote-Repository arbeiten
+
+**Was ist der Unterschied zwischen einem lokalen und einem Remote-Repository?**
+Das lokale Repository liegt auf dem eigenen Rechner. Dort arbeitet und committet man, auch ohne Internetverbindung. Das Remote-Repository liegt auf einem Server (hier GitHub) und dient als gemeinsamer Austauschpunkt für das Team und als Sicherung. Beide sind unabhängig voneinander und werden nur über `git push`, `git fetch` und `git pull` abgeglichen.
+
+**Worin unterscheiden sich `git fetch` und `git pull`?**
+- `git fetch` lädt neue Commits vom Remote herunter und aktualisiert nur die Remote-Tracking-Branches (z. B. `origin/main`). Der eigene Branch und die Dateien bleiben unverändert, sodass man die Änderungen erst ansehen kann.
+- `git pull` führt `git fetch` aus und integriert die Änderungen anschließend direkt in den aktuellen Branch (Merge).
+
+Im Szenario war nach `git fetch` `origin/main` einen Commit vor dem lokalen `main`; erst `git pull` hat die Änderung übernommen.
+
+**Was passiert bei `git push`?**
+Die lokalen Commits, die auf dem Remote noch fehlen, werden hochgeladen, und der Branch auf dem Server wird auf den neuen Stand gesetzt. Enthält der Remote-Branch Commits, die lokal fehlen, lehnt Git den Push ab; man muss dann zuerst `git pull` ausführen.
