@@ -5,3 +5,4 @@
 [niedrig] Sport machen
 [mittel] Halbfertige Aufgabe
 [niedrig] Über GitHub hinzugefügt
+[mittel] Lokal hinzugefügt
