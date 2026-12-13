@@ -1,4 +1,5 @@
-# TodoApp – Meine Aufgabenliste
+# TodoApp – Meine Aufgabenliste (Layout-Version)
+
 Einfache Aufgabenverwaltung für die SE-Übung.
 
 Prioritäten: [hoch], [mittel], [niedrig]
