@@ -66,3 +66,37 @@ Hat der Ziel-Branch (`main`) seit der Abzweigung keine eigenen neuen Commits, mu
 
 **Warum kann ein Branch nach einem erfolgreichen Merge gelöscht werden?**
 Ein Branch ist nur ein Zeiger auf einen Commit. Nach dem Merge sind alle seine Commits Teil von `main` und bleiben erhalten; gelöscht wird nur der Name. `git branch -d` verhindert außerdem das Löschen von Branches, die noch nicht gemergt wurden.
+
+### Szenario 6: Einen Merge-Konflikt lösen
+
+**Wann entsteht ein Merge-Konflikt?**
+Wenn auf zwei Branches dieselben Zeilen derselben Datei unterschiedlich geändert wurden (oder eine Datei auf einem Branch geändert und auf dem anderen gelöscht wurde). Git kann dann nicht automatisch entscheiden, welche Version gelten soll. In diesem Szenario wurde die Überschrift der README.md auf `main` und auf `feature-layout` verschieden geändert.
+
+**Wie kennzeichnet Git widersprüchliche Änderungen?**
+Git schreibt Konfliktmarker direkt in die Datei:
+- `<<<<<<< HEAD` leitet die Version des aktuellen Branches ein,
+- `=======` trennt die beiden Versionen,
+- `>>>>>>> feature-layout` beendet die Version des zu mergenden Branches.
+
+Außerdem zeigt `git status` die betroffene Datei als „both modified“ an, und die Eingabezeile zeigt `(main|MERGING)`.
+
+**Wie kann ein Merge-Konflikt aufgelöst werden?**
+1. Die Datei öffnen und den gewünschten Endstand herstellen (eine der Versionen behalten oder beide kombinieren).
+2. Alle Konfliktmarker entfernen und die Datei speichern.
+3. Die Datei mit `git add` als gelöst markieren.
+4. Den Merge mit `git commit` abschließen.
+
+Alternativ kann man den Merge mit `git merge --abort` abbrechen.
+
+
+### Szenario 7: Einen Fehler in der Versionsgeschichte korrigieren
+
+**Wie funktioniert `git revert`?**
+`git revert <commit>` ermittelt die Änderungen des angegebenen Commits und wendet genau das Gegenteil davon als neuen Commit an: Hinzugefügte Zeilen werden entfernt, entfernte wieder hinzugefügt. Im Szenario wurde so die fehlerhafte Zeile in `todo.txt` wieder entfernt.
+
+**Warum wird beim Revert ein neuer Commit erzeugt?**
+Damit die bestehende Versionsgeschichte nicht verändert wird. Der fehlerhafte Commit bleibt erhalten, und es ist nachvollziehbar, dass und wann er rückgängig gemacht wurde. Das ist vor allem wichtig, wenn Commits bereits mit anderen geteilt (gepusht) wurden, da deren Historie sonst nicht mehr zur eigenen passen würde.
+
+**Was ist der Unterschied zwischen `git revert` und `git reset`?**
+- `git revert` fügt einen neuen Commit hinzu, der die Änderungen eines früheren Commits aufhebt. Die Historie bleibt vollständig erhalten, daher ist es auch für bereits geteilte Branches sicher.
+- `git reset` setzt den Branch auf einen früheren Commit zurück; die späteren Commits verschwinden aus dem Branch (mit `--hard` gehen auch die Änderungen im Working Directory verloren). Damit wird die Historie umgeschrieben, deshalb sollte man `reset` nur für lokale, noch nicht gepushte Commits verwenden.
