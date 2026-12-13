@@ -15,3 +15,17 @@ So entscheidet man bewusst, welche Änderungen in den Commit kommen. Man kann au
 
 **Welche Informationen werden in einem Commit gespeichert?**
 Ein Snapshot der Dateien, Autor (Name und E-Mail), Datum, die Commit-Nachricht, ein Verweis auf den Vorgänger-Commit und eine eindeutige ID (Hash).
+
+### Szenario 2: Änderungen nachvollziehen
+
+**Was zeigt `git diff` an?**
+Die Änderungen im Working Directory, die noch nicht in der Staging Area sind. Hinzugefügte Zeilen sind mit `+` markiert, entfernte mit `-`.
+
+**Worin unterscheiden sich `git diff` und `git diff --staged`?**
+- `git diff`: vergleicht Working Directory mit der Staging Area (noch nicht vorgemerkte Änderungen).
+- `git diff --staged`: vergleicht die Staging Area mit dem letzten Commit (das, was beim nächsten Commit übernommen wird).
+
+Nach `git add` ist `git diff` deshalb leer, während `git diff --staged` die Änderungen zeigt.
+
+**Warum sind aussagekräftige Commit-Nachrichten wichtig?**
+Man erkennt in der Historie sofort, was und warum etwas geändert wurde, ohne den Code lesen zu müssen. Das hilft bei der Fehlersuche, beim Rückgängigmachen von Änderungen und anderen Teammitgliedern, das Projekt nachzuvollziehen.
