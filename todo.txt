@@ -3,3 +3,4 @@
 [niedrig] Wohnung putzen
 [mittel] Bewerbung abschicken
 [niedrig] Sport machen
+[mittel] Halbfertige Aufgabe
