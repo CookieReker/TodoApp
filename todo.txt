@@ -3,4 +3,3 @@
 [niedrig] Wohnung putzen
 [mittel] Bewerbung abschicken
 [niedrig] Sport machen
-[hoch] FEHLER: Diese Aufgabe gehört hier nicht hin
