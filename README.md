@@ -1,6 +1,8 @@
 # TodoApp
 Einfache Aufgabenverwaltung für die SE-Übung.
 
+Prioritäten: [hoch], [mittel], [niedrig]
+
 ## Antworten zu den Fragen
 
 ### Szenario 1: Ein neues Projekt erstellen
