@@ -1,4 +1,4 @@
-# TodoApp
+# TodoApp – Layout-Version
 Einfache Aufgabenverwaltung für die SE-Übung.
 
 Prioritäten: [hoch], [mittel], [niedrig]
