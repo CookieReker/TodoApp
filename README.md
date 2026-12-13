@@ -1,4 +1,4 @@
-# TodoApp
+# TodoApp – Meine Aufgabenliste
 Einfache Aufgabenverwaltung für die SE-Übung.
 
 Prioritäten: [hoch], [mittel], [niedrig]
