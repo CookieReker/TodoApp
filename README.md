@@ -29,3 +29,12 @@ Nach `git add` ist `git diff` deshalb leer, während `git diff --staged` die Än
 
 **Warum sind aussagekräftige Commit-Nachrichten wichtig?**
 Man erkennt in der Historie sofort, was und warum etwas geändert wurde, ohne den Code lesen zu müssen. Das hilft bei der Fehlersuche, beim Rückgängigmachen von Änderungen und anderen Teammitgliedern, das Projekt nachzuvollziehen.
+
+### Szenario 3: Einen Fehler rückgängig machen
+
+**Was ist der Unterschied zwischen `git restore` und `git restore --staged`?**
+- `git restore <datei>`: setzt die Datei im Working Directory auf den Stand des letzten Commits (bzw. der Staging Area) zurück. Nicht gespeicherte Änderungen werden verworfen.
+- `git restore --staged <datei>`: nimmt die Datei nur aus der Staging Area heraus, macht also `git add` rückgängig. Die Änderungen in der Datei selbst bleiben erhalten.
+
+**Welche Änderungen gehen beim Wiederherstellen einer Datei verloren?**
+Bei `git restore <datei>` gehen alle Änderungen an dieser Datei verloren, die noch nicht committet (und nicht gestaged) wurden. Diese lassen sich nicht wiederherstellen, weil Git sie nie gespeichert hat. Bereits committete Stände und Änderungen an anderen Dateien bleiben unverändert.
