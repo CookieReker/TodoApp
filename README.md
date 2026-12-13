@@ -125,3 +125,14 @@ Im Szenario war nach `git fetch` `origin/main` einen Commit vor dem lokalen `mai
 
 **Was passiert bei `git push`?**
 Die lokalen Commits, die auf dem Remote noch fehlen, werden hochgeladen, und der Branch auf dem Server wird auf den neuen Stand gesetzt. Enthält der Remote-Branch Commits, die lokal fehlen, lehnt Git den Push ab; man muss dann zuerst `git pull` ausführen.
+
+### Szenario 10: Zusammenarbeit im Team (Pull Requests)
+
+**Wie können mehrere Entwickler gleichzeitig an einem Projekt arbeiten?**
+Alle arbeiten mit einem gemeinsamen Remote-Repository, das jeder lokal klont. Jeder entwickelt auf einem eigenen Feature-Branch, sodass sich die Arbeiten nicht gegenseitig stören. Die Branches werden gepusht und über Pull Requests in `main` integriert; mit `git fetch` bzw. `git pull` hält jeder seinen lokalen Stand aktuell. Im Szenario hat A auf `feature-deadlines` und B auf `feature-categories` gearbeitet.
+
+**Welche Aufgabe haben Pull Requests bzw. Merge Requests?**
+Ein Pull Request ist eine Anfrage, einen Branch in einen anderen (meist `main`) zu übernehmen. Er ermöglicht ein Code Review durch andere Teammitglieder, Kommentare und Diskussionen zu einzelnen Änderungen sowie automatische Tests vor dem Merge. Außerdem dokumentiert er, was warum übernommen wurde.
+
+**Warum sollte der Hauptbranch möglichst stabil bleiben?**
+`main` ist die Basis, von der alle neuen Branches abzweigen, und meist der Stand, der ausgeliefert wird. Fehler in `main` betreffen das ganze Team und die Nutzer. Deshalb werden Änderungen nur geprüft über Pull Requests übernommen.
