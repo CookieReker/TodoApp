@@ -88,7 +88,6 @@ Außerdem zeigt `git status` die betroffene Datei als „both modified“ an, un
 
 Alternativ kann man den Merge mit `git merge --abort` abbrechen.
 
-
 ### Szenario 7: Einen Fehler in der Versionsgeschichte korrigieren
 
 **Wie funktioniert `git revert`?**
@@ -100,3 +99,15 @@ Damit die bestehende Versionsgeschichte nicht verändert wird. Der fehlerhafte C
 **Was ist der Unterschied zwischen `git revert` und `git reset`?**
 - `git revert` fügt einen neuen Commit hinzu, der die Änderungen eines früheren Commits aufhebt. Die Historie bleibt vollständig erhalten, daher ist es auch für bereits geteilte Branches sicher.
 - `git reset` setzt den Branch auf einen früheren Commit zurück; die späteren Commits verschwinden aus dem Branch (mit `--hard` gehen auch die Änderungen im Working Directory verloren). Damit wird die Historie umgeschrieben, deshalb sollte man `reset` nur für lokale, noch nicht gepushte Commits verwenden.
+
+### Szenario 8: Änderungen vorübergehend sichern (Stashing)
+
+**Wozu dient `git stash`?**
+`git stash` sichert alle noch nicht committeten Änderungen (im Working Directory und in der Staging Area) in einem Zwischenspeicher und setzt das Working Directory auf den Stand des letzten Commits zurück. Später können die Änderungen wiederhergestellt werden, auch auf einem anderen Branch.
+
+**Wann ist Stashing sinnvoll?**
+Wenn man die aktuelle Arbeit kurz unterbrechen muss, sie aber noch nicht committen will, weil sie unfertig ist. Zum Beispiel, um schnell auf einen anderen Branch zu wechseln und dort einen dringenden Fehler zu beheben, oder bevor man mit `git pull` neue Änderungen holt.
+
+**Was ist der Unterschied zwischen `git stash apply` und `git stash pop`?**
+- `git stash apply` stellt die gesicherten Änderungen wieder her, behält den Eintrag aber in der Stash-Liste (z. B. um ihn noch auf einem anderen Branch anzuwenden).
+- `git stash pop` stellt die Änderungen wieder her und entfernt den Eintrag anschließend aus der Liste. Tritt dabei ein Konflikt auf, bleibt der Eintrag erhalten.
